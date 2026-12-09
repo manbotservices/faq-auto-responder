@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FAQ Auto-Responder — Live Demo | ManBot</title>
-<meta name="description" content="ManBot FAQ Auto-Responder answers the same five questions instantly, day and night, in your own words — and flags anything it doesn't know straight to you.">
+<meta name="description" content="ManBot FAQ Auto-Responder answers up to 12 questions you write yourself — instantly, day and night, in your own words — and flags anything it doesn’t know straight to you.">
 <style>
 
 
@@ -192,6 +192,13 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   .qrow .who{font-weight:800;color:var(--navy)}
   .qrow textarea{margin-top:8px}
   .qrow .check{margin-top:10px}
+  .qrow .slotnum{font-weight:800;color:var(--muted)}
+  .qrow .labelinput{flex:1;min-width:150px;width:auto;border:none;border-bottom:1px dashed var(--line);border-radius:0;padding:2px 4px;font-weight:800;color:var(--navy);font-size:1rem;background:transparent}
+  .qrow .labelinput:focus{border-bottom:1px solid var(--blue)}
+  .qrow .flabel{font-size:.78rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:12px 0 4px}
+  .qrow .flabel span{text-transform:none;letter-spacing:0;font-weight:600}
+  .bankwarn{display:none;background:#fdf0d5;border:1px solid #e8cf8f;color:#7a5600;border-radius:10px;padding:10px 14px;font-weight:700;font-size:.9rem;margin-bottom:12px}
+  .bankwarn.show{display:block}
 </style>
 </head>
 <body>
@@ -206,7 +213,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   <div class="wrap">
     <img class="hero-avatar" src="manbot-avatar.webp" alt="ManBot avatar" style="width:130px;height:150px;object-fit:cover;object-position:50% 5%;border-radius:16px;margin-bottom:14px">
     <h1>FAQ Auto-Responder</h1>
-    <p>The same five questions, answered instantly day and night in your own words — hours, prices, directions, walk-ins, payment. Anything it doesn’t know goes straight to you, never a made-up answer.</p>
+    <p>Load up to 12 questions with your own answers — hours, prices, directions, discounts, emergencies. ManBot replies instantly day and night, and anything it doesn’t know goes straight to you, never a made-up answer.</p>
     <span class="price-tag">$19/mo · BOGO mix-and-match · in All Access $149/mo</span>
   </div>
 </div>
@@ -235,24 +242,27 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   <div>
     <div class="panel">
       <h2>Try it</h2>
-      <p class="hint">You write the answers once, in your words. ManBot matches each incoming question and replies in seconds — while you’re under a hood, at lunch, or asleep.</p>
+      <p class="hint">You write up to 12 answers once, in your words. ManBot matches each incoming question and replies in seconds — while you’re under a hood, at lunch, or asleep.</p>
       <p class="hint" id="bankLine" style="font-weight:800;color:var(--navy)"></p>
       <button class="bigbtn" id="sendBtn">❓ Run a busy day</button>
       <button class="ghostbtn" id="saveBtn">💾 Save question bank</button>
+      <button class="ghostbtn" id="loadBtn">📂 Load question bank</button>
+      <input type="file" id="fileInput" accept=".csv,text/csv" style="display:none">
       <button class="ghostbtn" id="resetBtn">Reset demo</button>
-      <p class="hint">Your answers are yours — save the whole question bank as a file for your records any time. Opens in Excel or Sheets.</p>
+      <p class="hint">Your answers are yours — save the whole 12-question bank as a file, load it back any time, or load a simple spreadsheet with question, answer, keywords columns. Opens in Excel or Sheets.</p>
       <p class="hint" id="status" style="margin:14px 0 0" role="status">Ready.</p>
       <div class="counters">
         <div class="counter"><div class="n" id="cAnswered">0</div><div class="l">Questions answered</div></div>
         <div class="counter"><div class="n" id="cAfterHours">0</div><div class="l">After-hours saves</div></div>
         <div class="counter"><div class="n" id="cFlagged">0</div><div class="l">Flagged for you</div></div>
       </div>
-      <p class="hint" style="margin-top:12px">Or type your own question in the phone — try “what time do you close?”, “how much for brakes?”, or something ManBot doesn’t know, like “do you work on diesel trucks?”</p>
+      <p class="hint" style="margin-top:12px">Or type your own question in the phone — try “what time do you close?”, “do you give free estimates?”, “any discount for veterans?”, or something ManBot doesn’t know, like “do you work on diesel trucks?”</p>
     </div>
 
     <div class="panel">
       <h2>Your question bank</h2>
-      <p class="hint">The questions every business gets, with your answers. Edit any answer, switch one off, and ManBot follows your lead — {business} fills in automatically:</p>
+      <p class="hint">12 slots, all yours: edit the topic, the question, the answer, and the keywords ManBot listens for (separated by commas). Switch one off and those questions flag to you instead. {business} fills in automatically. Leave keywords blank and ManBot listens for the main words in your question:</p>
+      <div class="bankwarn" id="bankWarn" role="alert"></div>
       <div id="bankList"></div>
     </div>
 
@@ -274,7 +284,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
     </div>
 
     <div class="panel" style="text-align:center">
-      <h2>Want the same five questions off your plate?</h2>
+      <h2>Want these questions off your plate?</h2>
       <p class="hint">$19/mo on its own, part of the buy-2-get-1-free mix-and-match, or included in All Access at $149/mo. Pair it with the $99 Top Tier Bundle — first 100 customers lock that bundle at $79/mo for life.</p>
       <a class="bigbtn" href="mailto:aaron@manbotservices.com?subject=FAQ%20Auto-Responder%20for%20my%20business">Get FAQ Auto-Responder</a>
     </div>
@@ -283,7 +293,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
 
 <div class="wrap pitch">
   <div class="panel"><h2>⚡ Answered in seconds, 24/7</h2><p class="hint">Hours, prices, directions — replied to while you work and while you sleep. The 9:47 PM question gets an answer, not a voicemail.</p></div>
-  <div class="panel"><h2>✍️ Your words, not a robot’s</h2><p class="hint">Every answer comes from your question bank, written the way you’d say it. Edit one any time and ManBot uses the new words.</p></div>
+  <div class="panel"><h2>✍️ Your words, not a robot’s</h2><p class="hint">Every answer comes from your 12-question bank, written the way you’d say it. Edit one any time — or load a whole new bank from a file — and ManBot uses the new words.</p></div>
   <div class="panel"><h2>🔔 Unknowns go to you</h2><p class="hint">Anything outside the bank is flagged straight to the owner with a polite holding reply — never a made-up answer.</p></div>
 </div>
 
@@ -310,41 +320,210 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
       status=document.getElementById('status'),
       sendBtn=document.getElementById('sendBtn'),
       resetBtn=document.getElementById('resetBtn'),
+      loadBtn=document.getElementById('loadBtn'),
+      fileInput=document.getElementById('fileInput'),
       replyInput=document.getElementById('replyInput'),
       replyBtn=document.getElementById('replyBtn'),
       bankList=document.getElementById('bankList'),
+      bankWarn=document.getElementById('bankWarn'),
       ownerBox=document.getElementById('ownerBox'),
       toast=document.getElementById('toast'),
       bizDisplay=document.getElementById('bizDisplay');
   var timers=[], running=false, flagCount=0;
   var counts={answered:0,afterHours:0,flagged:0};
+  var DEFAULT_AFTERHOURS='We’re closed right now, but I’ve got you — anything else, reply here and we’ll pick it up first thing when we open at 8am.';
 
   // Real calendar dates, always chronological top-to-bottom.
   var DAYNAMES=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function fmtDate(d){return DAYNAMES[d.getDay()]+', '+MONTHS[d.getMonth()]+' '+d.getDate();}
 
-  // The question bank: your questions, your answers, your on/off switches.
+  // === PURE HELPERS START ===
+  // The question bank: 12 slots, every one customizable by the business —
+  // topic, question, answer, and the keywords ManBot listens for.
   var baseBank=[
     {id:'hours',label:'🕗 Hours',question:'What are your hours?',
-     keywords:/\b(hours?|open|close|closing|when do you|what time)\b/i,
+     keywords:'hours, hour, open, close, closing, what time, when do you',
      answer:'We’re open Monday–Friday 8am–6pm and Saturday 9am–2pm, closed Sundays. Come on by! — {business}'},
     {id:'price',label:'💲 Price for a common job',question:'How much is a brake job?',
-     keywords:/\b(brakes?|price|cost|how much|quote|charge|estimate)\b/i,
+     keywords:'brake, brakes, price, cost, how much, charge',
      answer:'A standard brake job at {business} starts at $189 per axle, parts and labor included. Bring it by and we’ll confirm the exact price before any work starts — no surprises.'},
     {id:'location',label:'📍 Location & directions',question:'Where are you located?',
-     keywords:/\b(where|located|location|directions|address|find you)\b/i,
+     keywords:'where, located, location, directions, address, find you',
      answer:'{business} is at 1204 Sunset Blvd, right next to the post office — look for the big flag out front. Free parking right out front.'},
     {id:'walkins',label:'🚶 Walk-ins or appointment',question:'Do I need an appointment, or can I walk in?',
-     keywords:/\b(walk[-\s]?ins?|appointment|book|booking|reserve)\b/i,
+     keywords:'walk in, walk-in, walkins, no appointment',
      answer:'Walk-ins are always welcome at {business}! Appointments get priority, so if you’d like a set time, reply here with the day and we’ll lock it in.'},
     {id:'payment',label:'💳 Payment methods',question:'What payment methods do you take?',
-     keywords:/\b(pay|payment|card|credit|debit|cash|check|financing)\b/i,
+     keywords:'pay, payment, card, cards, credit, debit, cash, check, financing',
      answer:'{business} takes all major credit and debit cards, cash, and checks — and we offer 6-month financing on bigger jobs. Whatever’s easiest for you.'},
     {id:'howlong',label:'⏱️ How long it takes',question:'How long does it usually take?',
-     keywords:/\b(how long|turnaround|same day|ready|wait)\b/i,
-     answer:'Most jobs at {business} are done the same day. Brakes and oil changes are usually a couple of hours — we’ll text you the moment yours is ready.'}
+     keywords:'how long, turnaround, same day, ready, wait',
+     answer:'Most jobs at {business} are done the same day. Brakes and oil changes are usually a couple of hours — we’ll text you the moment yours is ready.'},
+    {id:'estimates',label:'🧾 Free estimates',question:'Do you give free estimates?',
+     keywords:'free estimate, estimates, estimate, quote, bid',
+     answer:'Yes — estimates at {business} are always free, with no obligation. Bring it by or reply here with what’s going on and we’ll give you a straight number before any work starts.'},
+    {id:'guarantee',label:'🛡️ Guarantee on our work',question:'Do you guarantee your work?',
+     keywords:'guarantee, warranty, stand behind',
+     answer:'Every job at {business} is backed by our 12-month / 12,000-mile warranty, parts and labor. If something we fixed isn’t right, bring it back and we’ll make it right — that’s a promise.'},
+    {id:'area',label:'🗺️ Service area',question:'What areas do you serve?',
+     keywords:'service area, what areas, serve, travel to, mobile service',
+     answer:'{business} serves the whole county and then some — if you’re within about 30 miles, we’ve got you covered. Further out? Reply here and we’ll see what we can do.'},
+    {id:'discount',label:'🇺🇸 Senior & military discount',question:'Do you offer a senior or military discount?',
+     keywords:'discount, senior, seniors, military, veteran, veterans, coupon',
+     answer:'We sure do — {business} takes 10% off labor for seniors 65+, active-duty military, and veterans, every day. Thank you for your service. 🇺🇸 Just mention it when you book.'},
+    {id:'booking',label:'📅 How to book',question:'How do I book an appointment?',
+     keywords:'book, booking, appointment, set up',
+     answer:'Easy — reply right here with the day that works for you, or call {business} and we’ll lock in a time. Appointments get priority, and we’ll text you a reminder the day before.'},
+    {id:'emergency',label:'🚨 Emergency service',question:'Do you offer emergency service?',
+     keywords:'emergency, urgent, stranded, broke down, tow, towing, after hours',
+     answer:'If you’re stranded, call {business} right away — we’ll arrange a tow and get you to the front of the line when we open. Your safety comes first; we’ll handle the truck.'}
   ];
+
+  function parseKeywords(s){
+    var seen={},out=[];
+    String(s||'').split(',').forEach(function(k){
+      k=k.trim().toLowerCase();
+      if(k&&!seen[k]){seen[k]=1;out.push(k);}
+    });
+    return out;
+  }
+  // Whole-word / whole-phrase match, so "ready" never fires on "already"
+  // and "walk-in" also matches "walk in".
+  function keywordHit(kw,text){
+    var pat=kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/[-\s]+/g,'[-\\s]+');
+    return new RegExp('\\b'+pat+'\\b','i').test(text);
+  }
+  // If a business leaves keywords blank, listen for the main words of the
+  // question itself (5+ letters, minus filler words).
+  var STOP={what:1,when:1,where:1,which:1,your:1,yours:1,does:1,have:1,with:1,
+    from:1,this:1,that:1,there:1,their:1,about:1,would:1,could:1,please:1,
+    thank:1,thanks:1,will:1,just:1,like:1};
+  function fallbackWords(question){
+    return String(question||'').toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/\s+/)
+      .filter(function(w){return w.length>=5&&!STOP[w];});
+  }
+  function slotKeywords(slot){
+    var kws=parseKeywords(slot.keywords);
+    return kws.length?kws:fallbackWords(slot.question);
+  }
+  // First switched-on slot with a matching keyword wins. Off or empty
+  // slots never match — those questions flag to the owner instead.
+  function matchInBank(bank,text){
+    for(var i=0;i<bank.length;i++){
+      var slot=bank[i];
+      if(!slot.on||!slot.answer)continue;
+      var kws=slotKeywords(slot);
+      for(var j=0;j<kws.length;j++){
+        if(keywordHit(kws[j],text))return slot;
+      }
+    }
+    return null;
+  }
+  // Same explicit keyword on two switched-on slots: warn, first one wins.
+  function findDuplicates(bank){
+    var seen={},dups=[];
+    bank.forEach(function(slot,i){
+      if(!slot.on)return;
+      parseKeywords(slot.keywords).forEach(function(kw){
+        if(seen[kw]!==undefined&&seen[kw]!==i){
+          if(!dups.some(function(d){return d.keyword===kw;})){
+            dups.push({keyword:kw,first:seen[kw],second:i});
+          }
+        }else{seen[kw]=i;}
+      });
+    });
+    return dups;
+  }
+
+  // CSV reading/writing for the question bank file. Handles quoted fields,
+  // commas and line breaks inside answers, and doubled quotes.
+  function parseCSV(text){
+    if(text.charCodeAt(0)===0xFEFF)text=text.slice(1);
+    var rows=[],row=[],cell='',inQ=false,i,c;
+    for(i=0;i<text.length;i++){
+      c=text[i];
+      if(inQ){
+        if(c==='"'){if(text[i+1]==='"'){cell+='"';i++;}else{inQ=false;}}
+        else{cell+=c;}
+      }else if(c==='"'&&cell===''){inQ=true;}
+      else if(c===','){row.push(cell);cell='';}
+      else if(c==='\r'){if(text[i+1]==='\n')i++;row.push(cell);cell='';rows.push(row);row=[];}
+      else if(c==='\n'){row.push(cell);cell='';rows.push(row);row=[];}
+      else{cell+=c;}
+    }
+    if(inQ)throw new Error('unclosed quote — a field starts with " but never closes');
+    if(cell!==''||row.length){row.push(cell);rows.push(row);}
+    return rows;
+  }
+  function buildCSV(bank,biz,afterHoursNote){
+    function esc(s){return '"'+String(s).replace(/"/g,'""')+'"';}
+    var lines=[];
+    lines.push(esc(biz+' — FAQ Question Bank'));
+    lines.push(esc(bank.filter(function(q){return q.on;}).length+' of '+bank.length+' answers switched on'));
+    lines.push('');
+    lines.push(['Topic','Question','Answer','Keywords','Status'].map(esc).join(','));
+    bank.forEach(function(q){
+      lines.push([esc(q.label),esc(q.question),esc(q.answer),esc(q.keywords),
+        esc(q.on?'On — answered automatically':'Off — flagged to owner')].join(','));
+    });
+    lines.push('');
+    lines.push(esc('After-hours note')+','+esc(afterHoursNote));
+    lines.push(esc('Generated locally by ManBot FAQ Auto-Responder — your answers stay yours. No data harvesting, ever.'));
+    return lines.join('\r\n');
+  }
+  // Turn CSV rows into bank slots. Accepts a bank saved by this app (with
+  // its Topic/Question/Answer/Keywords/Status header) or a simple
+  // spreadsheet with question, answer, keywords columns. Throws a named
+  // error on anything it cannot read, so the current bank stays untouched.
+  function bankFromRows(rows){
+    var warnings=[],afterHoursNote=null;
+    function clean(s){return String(s==null?'':s).trim();}
+    var headerIdx=-1,cols=null,i,lower;
+    for(i=0;i<rows.length;i++){
+      lower=rows[i].map(function(c){return clean(c).toLowerCase();});
+      if(lower.indexOf('question')>-1&&lower.indexOf('answer')>-1){
+        headerIdx=i;
+        cols={topic:lower.indexOf('topic'),question:lower.indexOf('question'),
+          answer:lower.indexOf('answer'),
+          keywords:Math.max(lower.indexOf('keywords'),lower.indexOf('keyword')),
+          status:lower.indexOf('status')};
+        break;
+      }
+    }
+    var data;
+    if(headerIdx>-1){data=rows.slice(headerIdx+1);}
+    else{
+      cols={topic:-1,question:0,answer:1,keywords:2,status:-1};
+      data=rows;
+      var wide=data.some(function(r){return r.length>=2&&clean(r[0])!=='';});
+      if(!wide)throw new Error('no question/answer columns found — each row needs at least a question and an answer');
+    }
+    var slots=[];
+    data.forEach(function(r){
+      var cells=r.map(clean);
+      if(cells.every(function(c){return c==='';}))return;
+      if(cells[0].toLowerCase()==='after-hours note'){afterHoursNote=cells[1]||'';return;}
+      if(cells[0].toLowerCase().indexOf('generated locally')===0)return;
+      function get(idx){return idx>-1&&idx<cells.length?cells[idx]:'';}
+      var q=get(cols.question),a=get(cols.answer);
+      if(!q&&!a)return;
+      var st=get(cols.status);
+      var kw=get(cols.keywords);
+      // Hand-typed simple files often leave keywords unquoted, spilling
+      // them into extra columns — join them back together.
+      if(headerIdx===-1&&cells.length>3)kw=cells.slice(2).join(', ');
+      slots.push({label:get(cols.topic),question:q,answer:a,keywords:kw,
+        on:st?!/^off/i.test(st):true});
+    });
+    if(!slots.length)throw new Error('no questions found in that file');
+    if(slots.length>12){
+      warnings.push('file had '+slots.length+' questions — only the first 12 were loaded');
+      slots=slots.slice(0,12);
+    }
+    return {slots:slots,afterHoursNote:afterHoursNote,warnings:warnings};
+  }
+  // === PURE HELPERS END ===
 
   function later(fn,ms){timers.push(setTimeout(fn,ms));}
   function clearTimers(){timers.forEach(clearTimeout);timers=[];}
@@ -356,6 +535,10 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   function bizName(){return document.getElementById('bizName').value.trim()||'Your Business';}
   function firstName(n){return n.split(/\s+/)[0];}
   function fill(t){return t.replace(/\{business\}/g,bizName());}
+  function topicName(label){
+    var t=String(label||'').replace(/^[^A-Za-z0-9]+/,'').trim();
+    return t||'that topic';
+  }
 
   function showToast(text){
     toast.textContent=text;toast.classList.add('show');
@@ -369,9 +552,12 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
     document.getElementById('cFlagged').textContent=counts.flagged;
   }
   function getBank(){
-    return baseBank.map(function(q){
-      return {id:q.id,label:q.label,question:q.question,keywords:q.keywords,
+    return baseBank.map(function(q,i){
+      return {id:q.id,index:i,
+        label:document.getElementById('label-'+q.id).value.trim()||('❓ Question '+(i+1)),
+        question:document.getElementById('q-'+q.id).value.trim(),
         answer:document.getElementById('ans-'+q.id).value.trim(),
+        keywords:document.getElementById('kw-'+q.id).value.trim(),
         on:document.getElementById('on-'+q.id).checked};
     });
   }
@@ -380,30 +566,51 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
     document.getElementById('bankLine').textContent=
       '❓ '+on+' of '+baseBank.length+' answers switched on · answered in your words, day and night';
   }
+  function refreshDupWarn(){
+    var bank=getBank(),dups=findDuplicates(bank);
+    if(!dups.length){bankWarn.className='bankwarn';bankWarn.textContent='';return;}
+    bankWarn.textContent='⚠ Keyword overlap: '+dups.map(function(d){
+      return '"'+d.keyword+'" is on both '+topicName(bank[d.first].label)+' and '+
+        topicName(bank[d.second].label)+' — the first one wins.';
+    }).join(' ');
+    bankWarn.className='bankwarn show';
+  }
+  function setTag(id,on,answered){
+    var tag=document.getElementById('tag-'+id);
+    if(!tag)return;
+    if(answered){tag.textContent='ANSWERED ✓';tag.className='tag green';}
+    else{tag.textContent=on?'READY':'OFF';tag.className='tag '+(on?'grey':'red');}
+  }
   function renderBank(){
     bankList.innerHTML='';
-    baseBank.forEach(function(q){
+    baseBank.forEach(function(q,i){
       var d=document.createElement('div');d.className='qrow';
-      d.innerHTML='<div class="top"><div class="who"></div><span class="tag grey" id="tag-'+q.id+'">READY</span></div>'+
+      d.innerHTML='<div class="top"><span class="slotnum">'+(i+1)+'.</span>'+
+        '<input type="text" class="labelinput" id="label-'+q.id+'" aria-label="Topic for question '+(i+1)+'">'+
+        '<span class="tag grey" id="tag-'+q.id+'">READY</span></div>'+
+        '<div class="flabel">Customer asks</div>'+
+        '<input type="text" id="q-'+q.id+'">'+
+        '<div class="flabel">ManBot answers</div>'+
         '<textarea id="ans-'+q.id+'" rows="2"></textarea>'+
+        '<div class="flabel">Keywords it listens for <span>(comma-separated)</span></div>'+
+        '<input type="text" id="kw-'+q.id+'">'+
         '<label class="check"><input type="checkbox" id="on-'+q.id+'" checked> Answer this one automatically</label>';
-      d.querySelector('.who').textContent=q.label+' — “'+q.question+'”';
-      d.querySelector('textarea').value=q.answer;
       bankList.appendChild(d);
+      document.getElementById('label-'+q.id).value=q.label;
+      document.getElementById('q-'+q.id).value=q.question;
+      document.getElementById('ans-'+q.id).value=q.answer;
+      document.getElementById('kw-'+q.id).value=q.keywords;
       document.getElementById('on-'+q.id).addEventListener('change',function(){
-        var tag=document.getElementById('tag-'+q.id);
-        tag.textContent=this.checked?'READY':'OFF';
-        tag.className='tag '+(this.checked?'grey':'red');
-        refreshLine();
-        setStatus(q.label+(this.checked?' switched ON — ManBot will answer it automatically.':
+        setTag(q.id,this.checked,false);
+        refreshLine();refreshDupWarn();
+        var label=document.getElementById('label-'+q.id).value.trim()||q.label;
+        setStatus(label+(this.checked?' switched ON — ManBot will answer it automatically.':
           ' switched OFF — those questions will be flagged to you instead.'));
       });
     });
   }
-  function markAnswered(id){
-    var tag=document.getElementById('tag-'+id);
-    if(tag){tag.textContent='ANSWERED ✓';tag.className='tag green';}
-  }
+  bankList.addEventListener('input',function(){refreshDupWarn();});
+  function markAnswered(id){setTag(id,true,true);}
 
   function sendBiz(text){
     var t=document.createElement('div');t.className='typing';t.textContent='•••';
@@ -417,8 +624,13 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
     }
     var bank=getBank();
     for(var i=0;i<bank.length;i++){
-      if(bank[i].on&&!bank[i].answer){
-        setStatus('⚠ Your '+bank[i].label+' answer is empty but switched on — write the answer or switch it off.');
+      if(!bank[i].on)continue;
+      if(!bank[i].answer){
+        setStatus('⚠ Your '+topicName(bank[i].label)+' answer is empty but switched on — write the answer or switch it off.');
+        return false;
+      }
+      if(!bank[i].question&&!parseKeywords(bank[i].keywords).length){
+        setStatus('⚠ Your '+topicName(bank[i].label)+' slot is switched on but has no question and no keywords — ManBot would have nothing to listen for.');
         return false;
       }
     }
@@ -429,13 +641,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   }
 
   // Match a question against the bank. Only switched-on answers count.
-  function matchQuestion(text){
-    var bank=getBank();
-    for(var i=0;i<bank.length;i++){
-      if(bank[i].on&&bank[i].answer&&bank[i].keywords.test(text))return bank[i];
-    }
-    return null;
-  }
+  function matchQuestion(text){return matchInBank(getBank(),text);}
   function flagForOwner(who,question,when){
     flagCount++;
     if(flagCount===1)ownerBox.innerHTML='';
@@ -453,7 +659,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   function answerQuestion(who,question,when,afterHours,done){
     var q=matchQuestion(question);
     if(q){
-      bubble('✅ Matched your '+q.label+' answer — replied instantly:','sys');
+      bubble('✅ Matched your '+topicName(q.label)+' answer — replied instantly:','sys');
       var text=fill(q.answer);
       if(afterHours)text+='\n\n'+fill(document.getElementById('tpl-afterhours').value.trim());
       sendBiz(text);
@@ -461,7 +667,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
       counts.answered++;
       if(afterHours)counts.afterHours++;
       refreshCounters();
-      setStatus(who+' asked about '+q.label.replace(/^\S+\s/,'').toLowerCase()+' — answered instantly'+
+      setStatus(who+' asked about '+topicName(q.label).toLowerCase()+' — answered instantly'+
         (afterHours?' after hours, while you were closed.':'.'));
       if(done)later(done,1500);
     }else{
@@ -484,11 +690,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
     counts={answered:0,afterHours:0,flagged:0};refreshCounters();
     flagCount=0;
     ownerBox.innerHTML='<div class="empty">Nothing flagged yet — unknown questions will land here.</div>';
-    baseBank.forEach(function(q){
-      var tag=document.getElementById('tag-'+q.id);
-      var on=document.getElementById('on-'+q.id).checked;
-      tag.textContent=on?'READY':'OFF';tag.className='tag '+(on?'grey':'red');
-    });
+    getBank().forEach(function(q){setTag(q.id,q.on,false);});
     bubble('A busy day at '+bizName()+' — questions coming in by text, web form, and social.','sys');
     bubble('— '+fmtDate(new Date()).toUpperCase()+' —','sys');
     setState('Running a busy day…','wait');
@@ -496,15 +698,17 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
 
     var day=[
       {time:'7:42 AM',icon:'💬 Text',who:'Carlos P.',q:'Morning! What time do you open today?'},
+      {time:'8:20 AM',icon:'📝 Web form',who:'Rosa L.',q:'Do you give free estimates?'},
       {time:'9:15 AM',icon:'📝 Web form',who:'Maria G.',q:'Hi, how much is a brake job?',convert:true},
       {time:'11:03 AM',icon:'📱 Social',who:'James T.',q:'Where are you guys located?'},
       {time:'1:26 PM',icon:'💬 Text',who:'Sarah M.',q:'Can I just walk in, or do I need an appointment?'},
+      {time:'2:15 PM',icon:'💬 Text',who:'Frank H.',q:'Any discount for veterans? 🇺🇸'},
       {time:'3:48 PM',icon:'📝 Web form',who:'Emily K.',q:'Do you take credit cards?'},
       {time:'4:12 PM',icon:'💬 Text',who:'David R.',q:'Do you work on diesel trucks?'},
       {time:'5:31 PM',icon:'📱 Social',who:'Lisa W.',q:'How long does an oil change usually take?'},
       {time:'9:47 PM',icon:'💬 Text',who:'Mike D.',q:'Hey, are you open tomorrow?',afterHours:true}
     ];
-    var step=3400;
+    var step=3000;
     day.forEach(function(ev,i){
       later(function(){
         bubble(ev.icon+' · '+ev.time+' — '+ev.who+':','sys');
@@ -604,25 +808,15 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
     bizDisplay.textContent=bizName();
   });
 
-  // Question bank file the business saves for its records (CSV).
+  // Question bank file the business saves and loads back (CSV). Answers are
+  // saved exactly as written — {business} and all — so a loaded bank works
+  // for any business name.
   function saveBankFile(){
     if(!document.getElementById('bizName').value.trim()){
       setStatus('⚠ Add your business name in Settings first.');return;
     }
-    function esc(s){return '"'+String(s).replace(/"/g,'""')+'"';}
     var bank=getBank();
-    var lines=[];
-    lines.push(esc(bizName()+' — FAQ Question Bank'));
-    lines.push(esc(bank.filter(function(q){return q.on;}).length+' of '+bank.length+' answers switched on'));
-    lines.push('');
-    lines.push(['Topic','Question','Answer','Status'].map(esc).join(','));
-    bank.forEach(function(q){
-      lines.push([esc(q.label),esc(q.question),esc(fill(q.answer)),esc(q.on?'On — answered automatically':'Off — flagged to owner')].join(','));
-    });
-    lines.push('');
-    lines.push(esc('After-hours note')+','+esc(fill(document.getElementById('tpl-afterhours').value.trim())));
-    lines.push(esc('Generated locally by ManBot FAQ Auto-Responder — your answers stay yours. No data harvesting, ever.'));
-    var csv=lines.join('\r\n');
+    var csv=buildCSV(bank,bizName(),document.getElementById('tpl-afterhours').value.trim());
     var d=new Date();
     var fname='manbot-question-bank-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.csv';
     var blob=new Blob([csv],{type:'text/csv'});
@@ -630,25 +824,79 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
     a.href=URL.createObjectURL(blob);a.download=fname;
     document.body.appendChild(a);a.click();a.remove();
     setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
-    setStatus('Question bank saved: '+fname+' — '+bank.length+' answers, ready for your records.');
-    showToast('💾 Question bank saved for your records: '+fname);
+    setStatus('Question bank saved: '+fname+' — all '+bank.length+' slots, ready to load back any time.');
+    showToast('💾 Question bank saved: '+fname);
     bubble('Question bank saved ('+fname+') — your answers, your file, on your device.','sys');
   }
   document.getElementById('saveBtn').addEventListener('click',saveBankFile);
 
+  function applyLoaded(result,filename){
+    baseBank.forEach(function(q,i){
+      var slot=result.slots[i];
+      document.getElementById('label-'+q.id).value=slot?(slot.label||'❓ Question '+(i+1)):'❓ Question '+(i+1);
+      document.getElementById('q-'+q.id).value=slot?slot.question:'';
+      document.getElementById('ans-'+q.id).value=slot?slot.answer:'';
+      document.getElementById('kw-'+q.id).value=slot?slot.keywords:'';
+      document.getElementById('on-'+q.id).checked=slot?slot.on:false;
+      setTag(q.id,slot?slot.on:false,false);
+    });
+    var noteRestored=false;
+    if(result.afterHoursNote){
+      document.getElementById('tpl-afterhours').value=result.afterHoursNote;
+      noteRestored=true;
+    }
+    refreshLine();refreshDupWarn();
+    var onCount=result.slots.filter(function(s){return s.on;}).length;
+    var emptyOn=result.slots.filter(function(s){return s.on&&!s.answer;}).length;
+    var msg='📂 Loaded '+result.slots.length+' question'+(result.slots.length===1?'':'s')+
+      ' from '+filename+' — '+onCount+' switched on';
+    if(result.slots.length<baseBank.length){
+      msg+=', remaining '+(baseBank.length-result.slots.length)+' slots cleared and switched off';
+    }
+    msg+='.';
+    if(noteRestored)msg+=' After-hours note restored too.';
+    if(emptyOn)msg+=' ⚠ '+emptyOn+' switched-on slot'+(emptyOn===1?' has':'s have')+
+      ' an empty answer — write it or switch it off before running.';
+    result.warnings.forEach(function(w){msg+=' ⚠ '+w+'.';});
+    setStatus(msg);
+    showToast('📂 Question bank loaded: '+result.slots.length+' questions from '+filename);
+    bubble('Question bank loaded from '+filename+' — '+result.slots.length+' questions, ready to answer.','sys');
+  }
+  loadBtn.addEventListener('click',function(){fileInput.click();});
+  fileInput.addEventListener('change',function(){
+    var file=fileInput.files&&fileInput.files[0];
+    fileInput.value='';
+    if(!file)return;
+    var reader=new FileReader();
+    reader.onload=function(){
+      var result;
+      try{
+        result=bankFromRows(parseCSV(String(reader.result||'')));
+      }catch(err){
+        setStatus('⚠ Couldn’t load '+file.name+': '+err.message+'. Your current question bank is untouched.');
+        showToast('⚠ That file couldn’t be loaded — your question bank is untouched.');
+        return;
+      }
+      applyLoaded(result,file.name);
+    };
+    reader.onerror=function(){
+      setStatus('⚠ Couldn’t read '+file.name+' — your current question bank is untouched.');
+      showToast('⚠ That file couldn’t be read — your question bank is untouched.');
+    };
+    reader.readAsText(file);
+  });
+
   resetBtn.addEventListener('click',function(){
     clearTimers();running=false;
     counts={answered:0,afterHours:0,flagged:0};flagCount=0;
-    refreshCounters();refreshLine();
+    refreshCounters();
     ownerBox.innerHTML='<div class="empty">Nothing flagged yet — unknown questions will land here.</div>';
-    baseBank.forEach(function(q){
-      var tag=document.getElementById('tag-'+q.id);
-      var on=document.getElementById('on-'+q.id).checked;
-      tag.textContent=on?'READY':'OFF';tag.className='tag '+(on?'grey':'red');
-    });
+    renderBank();
+    document.getElementById('tpl-afterhours').value=DEFAULT_AFTERHOURS;
+    refreshLine();refreshDupWarn();
     msgs.innerHTML='<div class="bubble sys">Customers ask the same questions all day — and at 9:47 at night. Run a busy day and watch ManBot answer every one it knows, and flag the one it doesn’t.</div>';
     setState('Question bank is loaded — hit “Run a busy day”','');
-    setStatus('Ready.');
+    setStatus('Demo reset — question bank back to the 12 defaults.');
     sendBtn.disabled=false;replyInput.value='';
     bizDisplay.textContent=bizName();
   });
@@ -656,6 +904,7 @@ footer{background:var(--navy-deep);border-top:4px solid var(--red)}
   renderBank();
   refreshCounters();
   refreshLine();
+  refreshDupWarn();
 })();
 
 </script>
